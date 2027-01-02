@@ -86,6 +86,12 @@ jobs:
           go install mvdan.cc/sh/v3/cmd/shfmt@v3.14.0
           echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
 
+      # mise.lock makes this a locked install: a checksum mismatch fails the job.
+      - uses: jdx/mise-action@c722c743dbd892aaee8cd40b27c07c71f159aa28  # v5.7.0
+        with:
+          install_args: github:jdx/arbitre
+          env: false
+
       # Runs every hook in .pre-commit-config.yaml, including shellcheck, shfmt
       # and the test suites, so local and CI cannot drift. The local shfmt hook
       # needs the shfmt installed above. commitlint is a commit-msg hook, which
